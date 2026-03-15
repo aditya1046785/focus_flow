@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { Animated, Text } from "react-native";
+import { Animated, Platform, Text } from "react-native";
 
 interface Props {
   activeTaskName: string | null;
@@ -25,7 +25,7 @@ export default function DNDBanner({ activeTaskName, gapInfo }: Props) {
       Animated.timing(opacityAnim, {
         toValue,
         duration: 300,
-        useNativeDriver: true,
+        useNativeDriver: Platform.OS !== "web",
       }),
     ]).start();
   // eslint-disable-next-line react-hooks/exhaustive-deps

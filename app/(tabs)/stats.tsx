@@ -36,7 +36,7 @@ const MONTH_SHORT = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
-const WEEKDAY_SHORT = ["S", "M", "T", "W", "T", "F", "S"];
+const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
 function todayMidnight(): Date {
   const d = new Date();
@@ -333,8 +333,8 @@ export default function StatsScreen() {
 
         <SectionCard title="Completion Trend">
           <View style={{ height: 168, flexDirection: "row", alignItems: "flex-end", gap: 10 }}>
-            {analytics.barData.map((bar) => (
-              <View key={bar.label} style={{ flex: 1, alignItems: "center" }}>
+            {analytics.barData.map((bar, index) => (
+              <View key={`${bar.label}-${index}`} style={{ flex: 1, alignItems: "center" }}>
                 <Text style={{ fontSize: 10, color: "#9CA3AF", marginBottom: 6 }}>{bar.value}</Text>
                 <View
                   style={{

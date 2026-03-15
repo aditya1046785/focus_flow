@@ -90,6 +90,10 @@ export default function TabLayout() {
         listeners={{
           tabPress: (e) => {
             e.preventDefault();
+            if (Platform.OS === "web" && typeof document !== "undefined") {
+              const active = document.activeElement as HTMLElement | null;
+              active?.blur();
+            }
             router.push("/add-task");
           },
         }}

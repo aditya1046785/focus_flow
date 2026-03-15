@@ -16,6 +16,7 @@ import {
     Animated,
     FlatList,
     Modal,
+    Platform,
     RefreshControl,
     SafeAreaView,
     StatusBar,
@@ -176,7 +177,7 @@ export default function CalendarScreen() {
     setDetailTask(task);
     Animated.spring(sheetAnim, {
       toValue: 1,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
       tension: 65,
       friction: 11,
     }).start();
@@ -186,7 +187,7 @@ export default function CalendarScreen() {
     Animated.timing(sheetAnim, {
       toValue: 0,
       duration: 220,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
     }).start(() => setDetailTask(null));
   };
 
@@ -846,7 +847,7 @@ function AnimatedPressCard({
   const pressIn = () => {
     Animated.spring(scale, {
       toValue: 0.98,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
       tension: 120,
       friction: 10,
     }).start();
@@ -855,7 +856,7 @@ function AnimatedPressCard({
   const pressOut = () => {
     Animated.spring(scale, {
       toValue: 1,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
       tension: 120,
       friction: 10,
     }).start();

@@ -49,7 +49,7 @@ export default function FocusTimer({
       toValue: 0,
       tension: 65,
       friction: 11,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
     }).start();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -59,7 +59,7 @@ export default function FocusTimer({
     Animated.timing(expandAnim, {
       toValue: minimized ? 0 : 1,
       duration: 220,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
     }).start();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [minimized]);

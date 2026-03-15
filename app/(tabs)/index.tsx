@@ -118,9 +118,17 @@ export default function TodayScreen() {
   function triggerDndOffToast() {
     setDndOffToastVisible(true);
     Animated.sequence([
-      Animated.timing(toastOpacity, { toValue: 1, duration: 200, useNativeDriver: true }),
+      Animated.timing(toastOpacity, {
+        toValue: 1,
+        duration: 200,
+        useNativeDriver: Platform.OS !== "web",
+      }),
       Animated.delay(2000),
-      Animated.timing(toastOpacity, { toValue: 0, duration: 300, useNativeDriver: true }),
+      Animated.timing(toastOpacity, {
+        toValue: 0,
+        duration: 300,
+        useNativeDriver: Platform.OS !== "web",
+      }),
     ]).start(() => setDndOffToastVisible(false));
   }
 
@@ -275,7 +283,7 @@ export default function TodayScreen() {
     setDetailTask(task);
     Animated.spring(sheetAnim, {
       toValue: 1,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
       tension: 65,
       friction: 11,
     }).start();
@@ -285,7 +293,7 @@ export default function TodayScreen() {
     Animated.timing(sheetAnim, {
       toValue: 0,
       duration: 220,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
     }).start(() => setDetailTask(null));
   };
 
@@ -924,7 +932,7 @@ function AnimatedPressCard({
   const pressIn = () => {
     Animated.spring(scale, {
       toValue: 0.98,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
       tension: 120,
       friction: 10,
     }).start();
@@ -933,7 +941,7 @@ function AnimatedPressCard({
   const pressOut = () => {
     Animated.spring(scale, {
       toValue: 1,
-      useNativeDriver: true,
+      useNativeDriver: Platform.OS !== "web",
       tension: 120,
       friction: 10,
     }).start();
